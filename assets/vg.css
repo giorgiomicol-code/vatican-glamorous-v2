@@ -354,3 +354,11 @@ html{touch-action:manipulation}
   .vg-cal-actions{width:100%;justify-content:space-between}
   .vg-cal-close{padding:8px 16px}
 }
+
+/* Pagina Prenota: "Presenti anche su" in fondo, loghi grigi NON cliccabili (link solo sulle parole) */
+.vg-also-listed{padding:0 0 70px;text-align:center}
+.vg-also-listed-label{margin:0 0 12px;color:var(--cv-navy);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.vg-also-listed-logos{display:flex;justify-content:center;align-items:center;gap:22px}
+.vg-also-listed-logos img{display:block;width:40px;height:40px;filter:grayscale(1);opacity:.6;cursor:default;pointer-events:none}
+.vg-also-listed-text{margin:14px 0 0;color:#4f6570;font-size:.86rem}
+.vg-also-listed-text a{color:inherit;text-decoration:underline;text-underline-offset:2px}
