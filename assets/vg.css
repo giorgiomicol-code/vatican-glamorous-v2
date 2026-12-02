@@ -362,3 +362,9 @@ html{touch-action:manipulation}
 .vg-also-listed-logos img{display:block;width:40px;height:40px;filter:grayscale(1);opacity:.6;cursor:default;pointer-events:none}
 .vg-also-listed-text{margin:14px 0 0;color:#4f6570;font-size:.86rem}
 .vg-also-listed-text a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* Home: foto hero luminosa come nel Cover Flow (velo scuro molto più leggero, solo dietro il testo) */
+.elegance .cv-hero::after{background:linear-gradient(90deg,rgba(3,34,34,.42) 0%,rgba(3,34,34,.2) 38%,rgba(3,34,34,0) 62%)}
+.elegance .cv-hero-copy{text-shadow:0 1px 3px rgba(0,0,0,.45),0 2px 22px rgba(0,0,0,.35)}
+.elegance .cv-hero-copy .cv-button{text-shadow:none}
+@media(max-width:760px){.elegance .cv-hero::after{background:linear-gradient(180deg,rgba(3,30,36,.34) 0%,rgba(3,30,36,.16) 45%,rgba(3,30,36,.3) 100%)}}
