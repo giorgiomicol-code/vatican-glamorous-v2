@@ -363,8 +363,8 @@ html{touch-action:manipulation}
 .vg-also-listed-text{margin:14px 0 0;color:#4f6570;font-size:.86rem}
 .vg-also-listed-text a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
-/* Home: foto hero luminosa come nel Cover Flow (velo scuro molto più leggero, solo dietro il testo) */
-.elegance .cv-hero::after{background:linear-gradient(90deg,rgba(3,34,34,.42) 0%,rgba(3,34,34,.2) 38%,rgba(3,34,34,0) 62%)}
+/* Home: foto hero più luminosa (via di mezzo tra il velo scuro originale e la foto del Cover Flow) */
+.elegance .cv-hero::after{background:linear-gradient(90deg,rgba(3,34,34,.62) 0%,rgba(3,34,34,.2) 62%,rgba(3,34,34,.08) 100%)}
 .elegance .cv-hero-copy{text-shadow:0 1px 3px rgba(0,0,0,.45),0 2px 22px rgba(0,0,0,.35)}
 .elegance .cv-hero-copy .cv-button{text-shadow:none}
-@media(max-width:760px){.elegance .cv-hero::after{background:linear-gradient(180deg,rgba(3,30,36,.34) 0%,rgba(3,30,36,.16) 45%,rgba(3,30,36,.3) 100%)}}
+@media(max-width:760px){.elegance .cv-hero::after{background:linear-gradient(0deg,rgba(3,30,36,.72) 0%,rgba(3,30,36,.42) 47%,rgba(3,30,36,.12) 100%)}}
