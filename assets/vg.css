@@ -368,3 +368,11 @@ html{touch-action:manipulation}
 .elegance .cv-hero-copy{text-shadow:0 1px 3px rgba(0,0,0,.45),0 2px 22px rgba(0,0,0,.35)}
 .elegance .cv-hero-copy .cv-button{text-shadow:none}
 @media(max-width:760px){.elegance .cv-hero::after{background:linear-gradient(0deg,rgba(3,30,36,.72) 0%,rgba(3,30,36,.42) 47%,rgba(3,30,36,.12) 100%)}}
+/* Domande frequenti */
+.vg-faq{max-width:860px;margin:32px auto 0}
+.vg-faq details{background:#fff;border-radius:14px;margin:0 0 12px;padding:18px 22px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.vg-faq summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;position:relative;padding-right:28px}
+.vg-faq summary::-webkit-details-marker{display:none}
+.vg-faq summary::after{content:'+';position:absolute;right:0;top:-2px;font-size:1.4rem;opacity:.6}
+.vg-faq details[open] summary::after{content:'–'}
+.vg-faq details p{margin:12px 0 0;line-height:1.6}

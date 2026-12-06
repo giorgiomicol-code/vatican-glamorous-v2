@@ -16,7 +16,7 @@ GUIDE = 'https://guide.vaticanglamorous.com'
 MAPS = 'https://maps.google.com/?q=Via+San+Telesforo+Roma'
 CIN = 'IT058091C2ZV2HSZ96'
 YT = 'azY0RWKun1g'
-V = '82'  # versione cache CSS/JS
+V = '83'  # versione cache CSS/JS
 
 GYG_PID = 'OPQQF64'
 GYG = {  # stessi link della guida ospiti (Best of Rome); San Pietro: pagina attrazione GetYourGuide con il tuo codice
@@ -26,6 +26,39 @@ GYG = {  # stessi link della guida ospiti (Best of Rome); San Pietro: pagina att
  'food': 'https://www.getyourguide.com/it-it/roma-l33/roma-tour-gastronomico-di-trastevere-e-campo-de-fiori-t460750/',
 }
 def gyg(key): return f'{GYG[key]}?partner_id={GYG_PID}&amp;cmp=vaticanglamorous_{key}'
+
+FAQ = [  # domande frequenti ricavate dalle recensioni Airbnb e Booking (dic 2026): (domanda it, risposta it, domanda en, risposta en)
+ ('Quanto dista Vatican Glamorous da San Pietro e dai Musei Vaticani?', 'La Basilica e Piazza San Pietro sono a circa 200 metri, pochi minuti a piedi; anche i Musei Vaticani e la Cappella Sistina si raggiungono a piedi in pochi minuti. Gli ospiti citano la posizione come il punto di forza principale.',
+  'How far is Vatican Glamorous from St. Peter’s and the Vatican Museums?', 'St. Peter’s Basilica and Square are about 200 metres away, a few minutes on foot; the Vatican Museums and the Sistine Chapel are also a short walk away. Guests mention the location as the main highlight.'),
+ ('C’è un parcheggio?', 'Sì. L’appartamento ha un posto auto gratuito sotto il palazzo: una comodità rara nel centro di Roma, che permette di lasciare l’auto e muoversi a piedi.',
+  'Is there parking?', 'Yes. The apartment comes with free parking below the building: a rare convenience in central Rome, so you can leave the car and explore on foot.'),
+ ('Quante persone può ospitare?', 'Fino a 4 persone. È un appartamento intero, tutto per voi: una camera con letto king-size, un ampio soggiorno in stile loft con divano letto king-size e un bagno completo con doccia. Non affittiamo singole stanze.',
+  'How many guests can stay?', 'Up to 4 guests. It is an entire apartment, all to yourselves: a bedroom with a king-size bed, a spacious loft-style living room with a king-size sofa bed and a full bathroom with shower. We do not rent single rooms.'),
+ ('È adatto alle famiglie con bambini?', 'Sì. Sono disponibili culla e passeggino, la cucina è completa e c’è una lavasciuga. Molti dei nostri ospiti sono famiglie.',
+  'Is it suitable for families with children?', 'Yes. A cot and a stroller are available, the kitchen is fully equipped and there is a washer-dryer. Many of our guests are families.'),
+ ('Ci sono ristoranti, bar e negozi vicino?', 'Sì. Il quartiere ha bar, ristoranti di cucina romana e italiana, negozi e supermercati raggiungibili a piedi, e gli ospiti lo descrivono come una zona tranquilla in cui tornare la sera.',
+  'Are there restaurants, cafés and shops nearby?', 'Yes. The neighbourhood has cafés, Roman and Italian restaurants, shops and supermarkets within walking distance, and guests describe it as a quiet area to come back to in the evening.'),
+ ('Come ci si muove a Roma dall’appartamento?', 'Molto si raggiunge a piedi: Castel Sant’Angelo in circa 12 minuti, Piazza Navona in circa 15 e il Pantheon in circa 20. La stazione ferroviaria di Roma San Pietro è a pochi passi e le fermate degli autobus sono vicinissime.',
+  'How do I get around Rome from the apartment?', 'Much is within walking distance: Castel Sant’Angelo in about 12 minutes, Piazza Navona in about 15 and the Pantheon in about 20. Roma San Pietro railway station is a short walk away and bus stops are very close.'),
+ ('Com’è l’appartamento?', 'È un loft contemporaneo rinnovato di recente, al quinto piano con ascensore di un palazzo d’epoca, con due balconi, aria condizionata, Wi‑Fi e Smart Monitor con app di streaming.',
+  'What is the apartment like?', 'It is a recently renovated contemporary loft on the fifth floor, with a lift, of a period building, with two balconies, air conditioning, Wi‑Fi and smart monitors with streaming apps.'),
+ ('È un buon alloggio per pellegrini?', 'Sì. Essendo così vicino a San Pietro, è comodo per udienze, celebrazioni e visite in Vaticano: si partecipa agli eventi e si torna a casa in pochi minuti.',
+  'Is it a good place to stay for pilgrims?', 'Yes. Being so close to St. Peter’s, it is convenient for audiences, celebrations and visits to the Vatican: you can attend events and be back home in minutes.'),
+ ('È vicino all’Ospedale Bambino Gesù?', 'Sì, la sede del Gianicolo dell’Ospedale Pediatrico Bambino Gesù è a circa 14 minuti a piedi; l’Ospedale Gemelli Isola (Fatebenefratelli) sull’Isola Tiberina è a circa 20 minuti.',
+  'Is it close to Bambino Gesù Hospital?', 'Yes, the Gianicolo site of Bambino Gesù Children’s Hospital is about a 14-minute walk away; Gemelli Isola Hospital (Fatebenefratelli) on Tiber Island is about 20 minutes away.'),
+ ('Gli host danno consigli su cosa vedere e dove mangiare?', 'Sì. Gli ospiti apprezzano soprattutto la disponibilità e i consigli su ristoranti e visite; prima dell’arrivo ricevete anche la nostra guida ospiti digitale con trasporti, attrazioni e indirizzi utili.',
+  'Do the hosts give tips on what to see and where to eat?', 'Yes. Guests especially appreciate our availability and tips on restaurants and sightseeing; before arrival you also receive our digital guest guide with transport, sights and useful addresses.'),
+ ('Cosa è incluso nel soggiorno?', 'Biancheria, asciugamani e kit bagno, Wi‑Fi, posto auto gratuito, aria condizionata, cucina completa, lavastoviglie e lavasciuga.',
+  'What is included in the stay?', 'Bed linen, towels and toiletries, Wi‑Fi, free parking, air conditioning, a full kitchen, a dishwasher and a washer-dryer.'),
+ ('Si possono prenotare visite ai Musei Vaticani o al Colosseo?', 'Sì. Nella pagina Esperienze trovate visite guidate e ingressi prioritari per San Pietro, Musei Vaticani e Cappella Sistina, Colosseo e Fori, e un food tour a Trastevere.',
+  'Can I book tours of the Vatican Museums or the Colosseum?', 'Yes. On our Experiences page you will find guided tours and priority entry for St. Peter’s, the Vatican Museums and Sistine Chapel, the Colosseum and Forums, and a Trastevere food tour.'),
+ ('Sono ammessi animali?', 'Sì, sono ammessi animali di piccola taglia.',
+  'Are pets allowed?', 'Yes, small pets are welcome.'),
+ ('È adatto a soggiorni di lavoro o a servizi fotografici?', 'Sì. C’è una scrivania con Wi‑Fi; per servizi fotografici, riprese e soggiorni di lavoro contattateci per un’offerta personalizzata.',
+  'Is it suitable for business stays or photo shoots?', 'Yes. There is a desk with Wi‑Fi; for photo shoots, filming and business stays, contact us for a tailored offer.'),
+ ('Qual è il soggiorno minimo e come si prenota?', 'Il soggiorno minimo è di 2 notti. Prenotando direttamente su questo sito avete il miglior prezzo garantito; l’appartamento è anche su Airbnb e Booking.com.',
+  'What is the minimum stay and how do I book?', 'The minimum stay is 2 nights. Booking directly on this website gives you the best price guaranteed; the apartment is also listed on Airbnb and Booking.com.'),
+]
 LANG = 'it'
 def T(it, en): return it if LANG == 'it' else en
 
@@ -36,6 +69,7 @@ PAGES = [  # chiave, slug it, slug en, voce di menu it, en
     ('rome', 'roma-vaticano', 'rome-vatican', 'Roma &amp; Vaticano', 'Rome &amp; Vatican'),
     ('exp', 'esperienze', 'experiences', 'Esperienze', 'Experiences'),
     ('info', 'info', 'info', 'Info', 'Info'),
+    ('faq', 'faq', 'faq', 'FAQ', 'FAQ'),
     ('book', 'prenota', 'book', 'Prenota', 'Book'),
     ('privacy', 'privacy', 'privacy', 'Privacy', 'Privacy'),
 ]
@@ -142,6 +176,10 @@ SEO = {  # titolo (max ~65 caratteri) e descrizione (max ~160) per Google, pagin
            'Contatti, regole della casa e servizi inclusi a Vatican Glamorous – Passeggiata del Gelsomino, Via S. Telesforo, Roma. CIN IT058091C2ZV2HSZ96.'),
           ('Info & House Rules · Vatican Glamorous – Passeggiata del Gelsomino',
            'Contacts, house rules and included services at Vatican Glamorous – Passeggiata del Gelsomino, Via S. Telesforo, Rome. CIN IT058091C2ZV2HSZ96.')),
+ 'faq':  (('Domande frequenti · Vatican Glamorous, vicino a San Pietro',
+           'Domande frequenti su Vatican Glamorous: distanza da San Pietro, parcheggio gratuito, fino a 4 ospiti, famiglie, pellegrini, trasporti e servizi inclusi.'),
+          ('FAQ · Vatican Glamorous, near St. Peter’s',
+           'Frequently asked questions about Vatican Glamorous: distance to St. Peter’s, free parking, up to 4 guests, families, pilgrims, transport and what is included.')),
  'book': (('Prenota direttamente · Miglior prezzo garantito | Vatican Glamorous',
            'Prenota Vatican Glamorous – Passeggiata del Gelsomino al miglior prezzo garantito: loft vicino al Vaticano con parcheggio gratuito, fino a 4 ospiti.'),
           ('Book Direct · Best Price Guaranteed | Vatican Glamorous',
@@ -182,6 +220,9 @@ def head(title, desc, image='H01'):
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Vatican Glamorous', 'item': home_url},
             {'@type': 'ListItem', 'position': 2, 'name': name.replace('&amp;', '&'), 'item': url}]})
+    if CUR == 'faq':
+        i = 0 if LANG == 'it' else 2
+        graph.append({'@type': 'FAQPage', 'inLanguage': LANG, 'url': url, 'mainEntity': [{'@type': 'Question', 'name': f[i], 'acceptedAnswer': {'@type': 'Answer', 'text': f[i + 1]}} for f in FAQ]})
     ld = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)
     ld = f'\n  <script type="application/ld+json">{ld}</script>'
     pre = f'\n  <link rel="preload" as="image" href="{A("photos/H01.webp")}" fetchpriority="high">' if CUR == 'home' else ''
@@ -226,7 +267,7 @@ def brand(cls='vg-brand'):
             f'<span class="vg-brand-text"><strong>Vatican Glamorous</strong><small>Passeggiata del Gelsomino</small></span></a>')
 
 def header():
-    menu = ['home', 'apt', 'rooms', 'rome', 'exp', 'info']
+    menu = ['home', 'apt', 'rooms', 'rome', 'exp', 'info', 'faq']
     nav = ''.join(f'<a{" class=\"active\"" if k == CUR else ""} href="{link(k)}">{P[k][3] if LANG == "it" else P[k][4]}</a>' for k in menu)
     other = 'en' if LANG == 'it' else 'it'
     vb = T('https://www.villabrando.com/it/', 'https://www.villabrando.com/en/')
@@ -248,7 +289,7 @@ def footer():
     <div><div class="vg-footer-brand"><img src="{A('brand/emblem-light.png')}" alt="" data-no-lightbox><div><strong>Vatican Glamorous</strong><small>Passeggiata del Gelsomino</small></div></div><p>Via S. Telesforo, Roma<br>{T('A 200 m da San Pietro', '200 m from St. Peter’s')}</p></div>
     <div><h3>{T('Esplora', 'Explore')}</h3><a href="{link('apt')}">{T('L’appartamento', 'The apartment')}</a><a href="{link('rooms')}">{T('Zona notte', 'Sleeping areas')}</a><a href="{link('rome')}">{T('Roma &amp; Vaticano', 'Rome &amp; Vatican')}</a><a href="{link('exp')}">{T('Esperienze', 'Experiences')}</a></div>
     <div><h3>{T('Contatti', 'Contact')}</h3><a href="tel:{PHONE}">{PHONE_TXT}</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></div>
-    <div><h3>{T('Informazioni', 'Information')}</h3><a href="{link('info')}">{T('Info e regole', 'Info &amp; house rules')}</a><a href="{MAPS}" target="_blank" rel="noopener">{T('Indicazioni', 'Directions')}</a><a href="{AIRBNB}" target="_blank" rel="noopener">{T('Prenota su Airbnb', 'Book on Airbnb')}</a><a href="{BOOKING}" target="_blank" rel="noopener">{T('Prenota su Booking.com', 'Book on Booking.com')}</a><a href="{link('privacy')}">Privacy</a></div>
+    <div><h3>{T('Informazioni', 'Information')}</h3><a href="{link('info')}">{T('Info e regole', 'Info &amp; house rules')}</a><a href="{link('faq')}">{T('Domande frequenti', 'FAQ')}</a><a href="{MAPS}" target="_blank" rel="noopener">{T('Indicazioni', 'Directions')}</a><a href="{AIRBNB}" target="_blank" rel="noopener">{T('Prenota su Airbnb', 'Book on Airbnb')}</a><a href="{BOOKING}" target="_blank" rel="noopener">{T('Prenota su Booking.com', 'Book on Booking.com')}</a><a href="{link('privacy')}">Privacy</a></div>
   </div><div class="cv-legal">Vatican Glamorous · Passeggiata del Gelsomino · Via S. Telesforo, Roma · CIN {CIN} · <a href="#" data-cookie-settings>{T('Preferenze cookie', 'Cookie preferences')}</a></div></div></footer>
   <div class="cv-mobile-bar"><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="{link('book')}">{T('Prenota il soggiorno', 'Book your stay')}</a></div>
   <script src="{A('site.js')}?v={V}" defer></script>
@@ -482,8 +523,22 @@ def info():
 <article class="cv-info-card"><h3>{T('Servizi e soggiorno', 'Services')}</h3><ul><li>{T('Biancheria, asciugamani e kit bagno inclusi', 'Bed linen, towels and toiletries included')}</li><li>{T('Posto auto gratuito', 'Free parking')}</li><li>Wi‑Fi</li><li>{T('Smart Monitor e app streaming', 'Smart monitors and streaming apps')}</li><li>{T('Aria condizionata', 'Air conditioning')}</li><li>{T('Lavastoviglie e lavasciuga', 'Dishwasher and washer-dryer')}</li></ul></article>
 <article class="cv-info-card"><h3>{T('Servizi fotografici', 'Photo shoots')}</h3><p>{T('Per set fotografici, riprese e soggiorni di lavoro contattaci per un’offerta personalizzata.', 'For photo shoots, filming and business stays, contact us for a tailored offer.')}</p><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></article>
 <article class="cv-info-card"><h3>Privacy</h3><p>{T('I dati degli ospiti sono usati solo per la registrazione obbligatoria presso la Polizia di Stato (AlloggiatiWEB) e per l’invio dei codici di accesso. Non sono diffusi né usati per altri scopi.', 'Guest data is used only for the mandatory registration with the Police (AlloggiatiWEB) and for sending access codes. It is not disclosed or used for any other purpose.')}</p><a href="{link('privacy')}">{T('Leggi l’informativa completa', 'Read the full policy')}</a></article>
+<article class="cv-info-card"><h3>{T('Domande frequenti', 'Frequently asked questions')}</h3><p>{T('San Pietro, parcheggio, famiglie, pellegrini, trasporti e servizi inclusi: le risposte alle domande più comuni.', 'St. Peter’s, parking, families, pilgrims, transport and what is included: answers to the most common questions.')}</p><a href="{link('faq')}">{T('Leggi le FAQ', 'Read the FAQ')}</a></article>
 <article class="cv-info-card"><h3>{T('Prenotazione diretta', 'Direct booking')}</h3><p>{T('La ricerca di date e ospiti è incorporata nel sito; disponibilità, condizioni e pagamento proseguono nel motore ufficiale Direct-book.', 'Date and guest search is built into the site; availability, terms and payment continue in the official Direct-book engine.')}</p><a class="cv-button" href="{link('book')}">{T('Apri il motore', 'Open the engine')}</a></article>
 </div></div></section>
+  </main>
+
+''' + footer()
+
+def faq():
+    import html as _h
+    i = 0 if LANG == 'it' else 2
+    items = ''.join(f'<details><summary>{_h.escape(f[i])}</summary><p>{_h.escape(f[i + 1])}</p></details>' for f in FAQ)
+    return head('', '', 'A01') + header() + f'''
+  <main>
+{page_hero('A1', T('Soggiorno di Vatican Glamorous', 'Vatican Glamorous living room'), T('San Pietro · Parcheggio · Servizi · Soggiorno', 'St. Peter’s · Parking · Amenities · Your stay'), T('Domande frequenti', 'Frequently asked questions'), T('Le risposte alle domande più comuni degli ospiti, a partire da ciò che apprezzano di più nelle loro recensioni.', 'Answers to our guests’ most common questions, based on what they appreciate most in their reviews.'))}
+<section class="cv-section cream"><div class="cv-wrap">{centered('Vatican Glamorous', 'FAQ')}<div class="vg-faq">{items}</div></div></section>
+{cta(T('Hai altre domande?', 'Any other questions?'), T('Scrivici su WhatsApp o verifica subito le date.', 'Message us on WhatsApp or check availability now.'), T('Verifica le date', 'Check dates'))}
   </main>
 
 ''' + footer()
@@ -546,7 +601,7 @@ def privacy():
 ''' + footer()
 
 
-BUILD = {'home': home, 'apt': apt, 'rooms': rooms, 'rome': rome, 'exp': exp, 'info': info, 'book': book, 'privacy': privacy}
+BUILD = {'home': home, 'apt': apt, 'rooms': rooms, 'rome': rome, 'exp': exp, 'info': info, 'faq': faq, 'book': book, 'privacy': privacy}
 
 for LANG in ('it', 'en'):
     for key in BUILD:
