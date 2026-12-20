@@ -326,7 +326,12 @@ html{touch-action:manipulation}
 .vg-cal-week span{padding:4px 0;text-align:center;font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8a9aa5}
 .vg-cal-day{height:38px;margin:1px 0;border:0;border-radius:0;background:transparent;color:var(--cv-navy);font:inherit;font-size:.86rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .vg-cal-day:hover:not(:disabled):not(.is-start):not(.is-end):not(.is-single){background:var(--cv-cream);box-shadow:inset 0 0 0 1px var(--cv-gold)}
-.vg-cal-day:disabled{color:#c7cfd4;text-decoration:line-through;cursor:default}
+.vg-cal-day:disabled{color:#c7cfd4;cursor:default}
+/* notti già prenotate: barrate su fondo beige; giorni liberi ma troppo corti per un arrivo: grigi, non barrati */
+.vg-cal-day.is-booked{color:#a7826b;background:#f4ece2;text-decoration:line-through}
+.vg-cal-day.is-short{color:#8a9aa3}
+.vg-cal-day.is-short:hover{background:transparent!important;box-shadow:none!important}
+.vg-cal-status.is-note{color:var(--cv-navy);font-weight:600}
 .vg-cal-day.is-today{font-weight:700}
 .vg-cal-day.is-range{background:#f6eccf}
 .vg-cal-day.is-start,.vg-cal-day.is-end,.vg-cal-day.is-single{background:var(--cv-navy);color:#fff;font-weight:600}
@@ -376,3 +381,6 @@ html{touch-action:manipulation}
 .vg-faq summary::after{content:'+';position:absolute;right:0;top:-2px;font-size:1.4rem;opacity:.6}
 .vg-faq details[open] summary::after{content:'–'}
 .vg-faq details p{margin:12px 0 0;line-height:1.6}
+
+/* Frase sotto il tasto Cerca (Home e Prenota) */
+.cv-book-next{margin:10px 0 0;font-size:.8rem;line-height:1.4;text-align:center;color:#4b5a66}

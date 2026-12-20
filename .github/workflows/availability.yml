@@ -1,0 +1,57 @@
+name: Notti occupate (calendario Airbnb)
+
+# Ogni 30 minuti rilegge il calendario iCal di Airbnb (segreto AIRBNB_ICAL_URL)
+# e aggiorna data/availability.json sul branch main SOLO se le notti occupate sono cambiate:
+# il commit fa ripubblicare il sito da GitHub Pages (pubblicazione dal branch main, come oggi).
+# Se Airbnb non risponde, il file già pubblicato resta com'è.
+
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - tools/availability.py
+      - .github/workflows/availability.yml
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: availability
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Leggi il calendario Airbnb
+        id: availability
+        env:
+          AIRBNB_ICAL_URL: ${{ secrets.AIRBNB_ICAL_URL }}
+        run: python3 tools/availability.py data/availability.json
+
+      - name: Pubblica le nuove date
+        if: steps.availability.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add data/availability.json
+          git commit -m "Notti occupate aggiornate dal calendario Airbnb"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep 5
+          done
+
+      - name: Avvia la pubblicazione di GitHub Pages
+        if: steps.availability.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent

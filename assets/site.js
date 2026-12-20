@@ -53,15 +53,18 @@ document.querySelectorAll('[data-booking-form]').forEach((form) => {
       window.location.href = 'https://direct-book.com/properties/passeggiatadelgelsomino';
       return;
     }
+    // Dalla Home si va direttamente al motore Direct-book con date e ospiti già inseriti
+    // (un calendario in meno; la pagina Prenota resta per chi arriva dal menu)
     const values = new FormData(form);
-    const url = new URL(destination, window.location.origin);
+    const url = new URL('https://direct-book.com/properties/passeggiatadelgelsomino');
     url.searchParams.set('locale', form.dataset.locale || document.documentElement.lang || 'it');
     url.searchParams.set('checkInDate', values.get('checkin'));
     url.searchParams.set('checkOutDate', values.get('checkout'));
-    url.searchParams.set('adults', values.get('adults') || '2');
-    url.searchParams.set('children', values.get('children') || '0');
-    url.searchParams.set('infants', values.get('infants') || '0');
-    window.location.href = `${url.pathname}${url.search}`;
+    url.searchParams.set('items[0][adults]', values.get('adults') || '2');
+    url.searchParams.set('items[0][children]', values.get('children') || '0');
+    url.searchParams.set('items[0][infants]', values.get('infants') || '0');
+    url.searchParams.set('currency', 'EUR');
+    window.location.href = url.toString();
   });
 });
 
@@ -547,14 +550,18 @@ if (SHOW_PHOTO_CODES || new URLSearchParams(location.search).has('codici')) {
       days: ['Lu', 'Ma', 'Me', 'Gi', 'Ve', 'Sa', 'Do'],
       placeholder: 'gg/mm/aaaa', pickIn: 'Scegli la data di arrivo', pickOut: 'Scegli la data di partenza',
       night: 'notte', nights: 'notti', min: (n) => `Soggiorno minimo: ${n} notti`,
-      clear: 'Cancella date', close: 'Chiudi', prev: 'Mese precedente', next: 'Mese successivo', dialog: 'Calendario date'
+      clear: 'Cancella date', close: 'Chiudi', prev: 'Mese precedente', next: 'Mese successivo', dialog: 'Calendario date',
+      legend: 'date barrate già prenotate', locale: 'it-IT',
+      short: (d, n) => `Il ${d} è libero, ma prima della prenotazione successiva non ci sono ${n} notti: scegli un arrivo precedente. Il ${d} puoi sceglierlo come giorno di partenza.`
     },
     en: {
       months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
       days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
       placeholder: 'dd/mm/yyyy', pickIn: 'Select check-in date', pickOut: 'Select check-out date',
       night: 'night', nights: 'nights', min: (n) => `Minimum stay: ${n} nights`,
-      clear: 'Clear dates', close: 'Close', prev: 'Previous month', next: 'Next month', dialog: 'Date picker'
+      clear: 'Clear dates', close: 'Close', prev: 'Previous month', next: 'Next month', dialog: 'Date picker',
+      legend: 'crossed-out dates are booked', locale: 'en-GB',
+      short: (d, n) => `${d} is free, but there aren’t ${n} free nights before the next booking: choose an earlier arrival. You can pick ${d} as your departure day.`
     }
   };
 
@@ -571,6 +578,29 @@ if (SHOW_PHOTO_CODES || new URLSearchParams(location.search).has('codici')) {
   const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
   const show = (d) => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()}`;
   const isWide = () => window.matchMedia('(min-width: 720px)').matches;
+  const ADVANCE_DAYS = 1; // preavviso: oggi non è un arrivo possibile, domani sì (come su Little Hotelier)
+  const firstArrival = () => addDays(today(), ADVANCE_DAYS);
+
+  // Notti già occupate (dal calendario Airbnb, aggiornate ogni 30 minuti da GitHub: /data/availability.json).
+  // Se il file manca o non si legge, il calendario funziona come prima.
+  const booked = new Set();
+  const isBooked = (d) => booked.has(toIso(d));
+  const arrivalBlocked = (state, d) => {
+    if (d < firstArrival()) return true;
+    for (let k = 0; k < state.minNights; k += 1) if (isBooked(addDays(d, k))) return true;
+    return false;
+  };
+  // giorno non selezionabile nella modalità attuale del calendario
+  const isDisabled = (state, d) => {
+    const cin = get(state, 'in');
+    if (state.mode === 'out' && cin && d > cin) {
+      const n = nightsBetween(cin, d);
+      if (n < state.minNights) return true;
+      for (let k = 0; k < n; k += 1) if (isBooked(addDays(cin, k))) return true; // partenza fino al primo giorno occupato compreso
+      return false;
+    }
+    return arrivalBlocked(state, d);
+  };
 
   let active = null; // { form, t, minNights, inField, outField, inBtn, outBtn, mode, view, hover }
   let pop = null;
@@ -623,17 +653,20 @@ if (SHOW_PHOTO_CODES || new URLSearchParams(location.search).has('codici')) {
     const first = new Date(y, m, 1);
     const lead = (first.getDay() + 6) % 7;
     const count = new Date(y, m + 1, 0).getDate();
-    const min = today();
+    const now = today();
     const cin = get(state, 'in');
     let cells = '';
     for (let i = 0; i < lead; i += 1) cells += '<span class="vg-cal-empty"></span>';
     for (let day = 1; day <= count; day += 1) {
       const d = new Date(y, m, day);
-      let disabled = d < min;
-      if (!disabled && state.mode === 'out' && cin && d > cin && nightsBetween(cin, d) < state.minNights) disabled = true;
+      let disabled = isDisabled(state, d);
       const cls = ['vg-cal-day'];
-      if (+d === +min) cls.push('is-today');
-      cells += `<button type="button" class="${cls.join(' ')}" data-date="${toIso(d)}"${disabled ? ' disabled' : ''}>${day}</button>`;
+      // giorno libero che non può essere un arrivo solo per le notti minime: non barrato, toccandolo si spiega
+      const short = disabled && !isBooked(d) && d >= firstArrival() && !(state.mode === 'out' && cin && d > cin);
+      if (short) { disabled = false; cls.push('is-short'); }
+      else if (disabled) cls.push(isBooked(d) ? 'is-booked' : 'is-off');
+      if (+d === +now) cls.push('is-today');
+      cells += `<button type="button" class="${cls.join(' ')}" data-date="${toIso(d)}"${short ? ' data-short' : ''}${disabled ? ' disabled' : ''}>${day}</button>`;
     }
     return `<div class="vg-cal-month"><p class="vg-cal-title">${t.months[m]} ${y}</p><div class="vg-cal-week">${t.days.map((d) => `<span>${d}</span>`).join('')}</div><div class="vg-cal-grid">${cells}</div></div>`;
   };
@@ -672,9 +705,14 @@ if (SHOW_PHOTO_CODES || new URLSearchParams(location.search).has('codici')) {
       btn.classList.toggle('is-range', Boolean(cin && end && d > cin && d < end));
     });
     const n = cin && end ? nightsBetween(cin, end) : 0;
-    const status = n ? `${n} ${n === 1 ? t.night : t.nights}` : (state.mode === 'out' && cin ? `${t.pickOut} · ${t.min(state.minNights)}` : t.pickIn);
+    let status = n ? `${n} ${n === 1 ? t.night : t.nights}` : (state.mode === 'out' && cin ? `${t.pickOut} · ${t.min(state.minNights)}` : t.pickIn);
+    if (booked.size) status += ` · ${t.legend}`;
     const el = pop.querySelector('.vg-cal-status');
-    if (el) el.textContent = status;
+    if (el) {
+      el.textContent = state.shortMsg || status;
+      el.classList.toggle('is-note', Boolean(state.shortMsg));
+      if (state.shortMsg) el.setAttribute('role', 'status'); else el.removeAttribute('role');
+    }
   };
 
   const shiftMonth = (delta) => {
@@ -693,6 +731,7 @@ if (SHOW_PHOTO_CODES || new URLSearchParams(location.search).has('codici')) {
     active = state;
     state.mode = mode === 'out' && !get(state, 'in') ? 'in' : mode;
     state.hover = null;
+    state.shortMsg = '';
     const base = get(state, 'in') || today();
     state.view = new Date(base.getFullYear(), base.getMonth(), 1);
     if (!isWide()) {
@@ -729,7 +768,7 @@ if (SHOW_PHOTO_CODES || new URLSearchParams(location.search).has('codici')) {
   function onPopHover(e) {
     if (e.pointerType && e.pointerType !== 'mouse') return;
     const btn = e.target.closest('.vg-cal-day');
-    if (!active || active.mode !== 'out' || !btn || btn.disabled) return;
+    if (!active || active.mode !== 'out' || !btn || btn.disabled || btn.hasAttribute('data-short')) return;
     const d = fromIso(btn.dataset.date);
     if (active.hover && +active.hover === +d) return;
     active.hover = d;
@@ -744,12 +783,19 @@ if (SHOW_PHOTO_CODES || new URLSearchParams(location.search).has('codici')) {
     if (e.target.closest('[data-cal-next]')) return shiftMonth(1);
     if (e.target.closest('[data-cal-close]')) return close();
     if (e.target.closest('[data-cal-clear]')) {
+      state.shortMsg = '';
       setField(state.inField, null); setField(state.outField, null);
       state.mode = 'in'; state.hover = null; render(); paintButtons(state); return;
     }
     const btn = e.target.closest('.vg-cal-day');
     if (!btn || btn.disabled) return;
     const d = fromIso(btn.dataset.date);
+    if (btn.hasAttribute('data-short')) {
+      state.shortMsg = state.t.short(new Intl.DateTimeFormat(state.t.locale, { day: 'numeric', month: 'long' }).format(d), state.minNights);
+      paint();
+      return;
+    }
+    state.shortMsg = '';
     const cin = get(state, 'in');
     if (state.mode === 'in' || !cin || d <= cin) {
       setField(state.inField, d);
@@ -781,7 +827,7 @@ if (SHOW_PHOTO_CODES || new URLSearchParams(location.search).has('codici')) {
     // date ricevute dall'URL (pagina Prenota): valide solo se future e nell'ordine giusto
     const cin = get(state, 'in');
     const cout = get(state, 'out');
-    if (!cin || cin < today()) { state.inField.value = ''; state.outField.value = ''; }
+    if (!cin || cin < firstArrival()) { state.inField.value = ''; state.outField.value = ''; }
     else if (!cout || nightsBetween(cin, cout) < state.minNights) state.outField.value = '';
     state.inBtn.addEventListener('click', (e) => { e.stopPropagation(); open(state, 'in'); });
     state.outBtn.addEventListener('click', (e) => { e.stopPropagation(); open(state, 'out'); });
@@ -800,6 +846,17 @@ if (SHOW_PHOTO_CODES || new URLSearchParams(location.search).has('codici')) {
     e.stopImmediatePropagation();
     open(state, cin ? 'out' : 'in');
   }, true);
+
+  try {
+    fetch('/data/availability.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (!j || !Array.isArray(j.booked)) return;
+        j.booked.forEach((x) => booked.add(x));
+        if (pop && active) render();
+      })
+      .catch(() => {});
+  } catch (_) { /* senza dati il calendario funziona come prima */ }
 
   document.addEventListener('click', (e) => {
     if (!pop) return;
