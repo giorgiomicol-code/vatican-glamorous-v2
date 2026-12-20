@@ -330,6 +330,9 @@ html{touch-action:manipulation}
 /* notti già prenotate: barrate su fondo beige; giorni liberi ma troppo corti per un arrivo: grigi, non barrati */
 .vg-cal-day.is-booked{color:#a7826b;background:#f4ece2;text-decoration:line-through}
 .vg-cal-day.is-short{color:#8a9aa3}
+/* giorno in cui arriva un altro ospite: mezzo beige, non barrato (si può scegliere come partenza); toccato come arrivo si spiega */
+.vg-cal-day.is-turn{color:#a7826b;background:linear-gradient(135deg,transparent 50%,#f4ece2 50%)}
+.vg-cal-day.is-turn:hover{background:linear-gradient(135deg,transparent 50%,#f4ece2 50%)!important;box-shadow:none!important}
 .vg-cal-day.is-short:hover{background:transparent!important;box-shadow:none!important}
 .vg-cal-status.is-note{color:var(--cv-navy);font-weight:600}
 .vg-cal-day.is-today{font-weight:700}

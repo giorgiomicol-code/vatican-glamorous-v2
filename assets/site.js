@@ -548,19 +548,21 @@ if (SHOW_PHOTO_CODES || new URLSearchParams(location.search).has('codici')) {
     it: {
       months: ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno', 'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'],
       days: ['Lu', 'Ma', 'Me', 'Gi', 'Ve', 'Sa', 'Do'],
-      placeholder: 'gg/mm/aaaa', pickIn: 'Scegli la data di arrivo', pickOut: 'Scegli la data di partenza',
+      placeholder: 'gg/mm/aaaa', pickIn: 'Scegli la data di arrivo', pickOut: 'Scegli il giorno di partenza (il giorno in cui lasci l’appartamento)',
       night: 'notte', nights: 'notti', min: (n) => `Soggiorno minimo: ${n} notti`,
       clear: 'Cancella date', close: 'Chiudi', prev: 'Mese precedente', next: 'Mese successivo', dialog: 'Calendario date',
       legend: 'date barrate già prenotate', locale: 'it-IT',
+      turn: (d) => `Il ${d} arriva un altro ospite: puoi sceglierlo come giorno di partenza, non di arrivo.`,
       short: (d, n) => `Il ${d} è libero, ma prima della prenotazione successiva non ci sono ${n} notti: scegli un arrivo precedente. Il ${d} puoi sceglierlo come giorno di partenza.`
     },
     en: {
       months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
       days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
-      placeholder: 'dd/mm/yyyy', pickIn: 'Select check-in date', pickOut: 'Select check-out date',
+      placeholder: 'dd/mm/yyyy', pickIn: 'Select check-in date', pickOut: 'Choose your check-out day (the day you leave the apartment)',
       night: 'night', nights: 'nights', min: (n) => `Minimum stay: ${n} nights`,
       clear: 'Clear dates', close: 'Close', prev: 'Previous month', next: 'Next month', dialog: 'Date picker',
       legend: 'crossed-out dates are booked', locale: 'en-GB',
+      turn: (d) => `Another guest arrives on ${d}: you can pick it as your check-out day, not as your check-in.`,
       short: (d, n) => `${d} is free, but there aren’t ${n} free nights before the next booking: choose an earlier arrival. You can pick ${d} as your departure day.`
     }
   };
@@ -589,6 +591,12 @@ if (SHOW_PHOTO_CODES || new URLSearchParams(location.search).has('codici')) {
     if (d < firstArrival()) return true;
     for (let k = 0; k < state.minNights; k += 1) if (isBooked(addDays(d, k))) return true;
     return false;
+  };
+  // primo giorno di una prenotazione raggiungibile come partenza (prima ci sono almeno le notti minime libere)
+  const canLeaveOn = (state, d) => {
+    if (!isBooked(d) || addDays(d, -state.minNights) < firstArrival()) return false;
+    for (let k = 1; k <= state.minNights; k += 1) if (isBooked(addDays(d, -k))) return false;
+    return true;
   };
   // giorno non selezionabile nella modalità attuale del calendario
   const isDisabled = (state, d) => {
@@ -663,10 +671,13 @@ if (SHOW_PHOTO_CODES || new URLSearchParams(location.search).has('codici')) {
       const cls = ['vg-cal-day'];
       // giorno libero che non può essere un arrivo solo per le notti minime: non barrato, toccandolo si spiega
       const short = disabled && !isBooked(d) && d >= firstArrival() && !(state.mode === 'out' && cin && d > cin);
+      // primo giorno di una prenotazione dopo una notte libera: arriva un altro ospite, ma si può partire quel giorno
+      const turn = disabled && !short && isBooked(d) && canLeaveOn(state, d) && !(state.mode === 'out' && cin && d > cin);
       if (short) { disabled = false; cls.push('is-short'); }
+      else if (turn) { disabled = false; cls.push('is-turn'); }
       else if (disabled) cls.push(isBooked(d) ? 'is-booked' : 'is-off');
       if (+d === +now) cls.push('is-today');
-      cells += `<button type="button" class="${cls.join(' ')}" data-date="${toIso(d)}"${short ? ' data-short' : ''}${disabled ? ' disabled' : ''}>${day}</button>`;
+      cells += `<button type="button" class="${cls.join(' ')}" data-date="${toIso(d)}"${short ? ' data-short' : ''}${turn ? ' data-turn' : ''}${disabled ? ' disabled' : ''}>${day}</button>`;
     }
     return `<div class="vg-cal-month"><p class="vg-cal-title">${t.months[m]} ${y}</p><div class="vg-cal-week">${t.days.map((d) => `<span>${d}</span>`).join('')}</div><div class="vg-cal-grid">${cells}</div></div>`;
   };
@@ -768,7 +779,7 @@ if (SHOW_PHOTO_CODES || new URLSearchParams(location.search).has('codici')) {
   function onPopHover(e) {
     if (e.pointerType && e.pointerType !== 'mouse') return;
     const btn = e.target.closest('.vg-cal-day');
-    if (!active || active.mode !== 'out' || !btn || btn.disabled || btn.hasAttribute('data-short')) return;
+    if (!active || active.mode !== 'out' || !btn || btn.disabled || btn.hasAttribute('data-short') || btn.hasAttribute('data-turn')) return;
     const d = fromIso(btn.dataset.date);
     if (active.hover && +active.hover === +d) return;
     active.hover = d;
@@ -790,6 +801,11 @@ if (SHOW_PHOTO_CODES || new URLSearchParams(location.search).has('codici')) {
     const btn = e.target.closest('.vg-cal-day');
     if (!btn || btn.disabled) return;
     const d = fromIso(btn.dataset.date);
+    if (btn.hasAttribute('data-turn')) {
+      state.shortMsg = state.t.turn(new Intl.DateTimeFormat(state.t.locale, { day: 'numeric', month: 'long' }).format(d));
+      paint();
+      return;
+    }
     if (btn.hasAttribute('data-short')) {
       state.shortMsg = state.t.short(new Intl.DateTimeFormat(state.t.locale, { day: 'numeric', month: 'long' }).format(d), state.minNights);
       paint();
